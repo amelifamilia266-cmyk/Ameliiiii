@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream House</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-position: center;
+        }
+
+        body {
+            background-color: #fef9e7;
+            text-align: center;
+            margin: 0;
+        }
+
+        .wrapper {
+            width: 400px;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+            margin: 30px auto;
+        }
+
+        .wrapper:hover {
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        button {
+            background-color: #271930;
+            color: #ffffff;
+            font-weight: 600;
+            border: 2px solid transparent;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        button:hover {
+            color: #000000;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #271930;
+        }
+
+        .button-container {
+            background-color: #6e2c00;
+            color: #fef9e7;
+            padding: 20px;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 30px;
+            color: #ffffff;
+        }
+
+        .register a {
+            color: #ffdd8b;
+        }
+
+        .input-field {
+            position: relative;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            margin: 20px 0;
+            font-size: 1rem;
+            color: #ffdd8b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .input-field label {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            color: #ffffff;
+            font-size: 16px;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        .input-field input {
+            width: 100%;
+            height: 40px;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #ffffff;
+            padding: 10px;
+        }
+
+        .forget {
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .forget label {
+            display: flex;
+            align-items: center;
+        }
+
+        .forget label p {
+            margin-left: 8px;
+        }
+
+        .forget a {
+            color: #ffdd8b;
+            text-decoration: none;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .gallery img {
+            margin: 10px;
+            border-radius: 8px;
+            width: 400px;
+            height: auto;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-family: 'Castellar', serif;
+            color: #fef9e7;
+        }
+
+        h2 {
+            font-family: 'Bell MT', serif;
+            color: #fef9e7;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            color: #6e2c00;
+            margin: 20px 0;
+        }
+
+        .cart-icon {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: #6e2c00;
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .cart-icon:hover {
+            background-color: #fef9e7;
+        }
+
+        .cart-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cart-icon" onclick="alert('¡Carrito clickeado!')">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13L9 17m6 0l2-4M9 17h6m-9 4a1 1 0 100-2 1 1 0 000 2zm10 0a1 1 0 100-2 1 1 0 000 2z" />
+        </svg>
+    </div>
+
+    <div class="button-container">
+        <h1>Dream House</h1>
+        <h2>Bienvenidos, donde podrán encontrar la casa de sus sueños a un excelente precio</h2>
+    </div>
+
+    <div class="gallery">
+        <img src="img12.jpeg" alt="Casa en venta 1">
+        <img src="img13.jpeg" alt="Casa en venta 2">
+        <img src="img14.jpeg" alt="Casa en venta 3">
+    </div>
+
+    <div>
+        <button type="button">Agregar</button>
+        <button type="button">Agregar</button>
+        <button type="button">Agregar</button>
+    </div>
+
+    <h3>Dream House es el lugar indicado donde podrás encontrar tu casa ideal. Podemos ver tus gustos en diseño y en el lugar donde se ubicará tu casa</h3>
+
+    <div class="gallery">
+        <img src="img18.jpeg" alt="Casa en venta 4">
+        <img src="img16.jpeg" alt="Casa en venta 5">
+        <img src="img17.jpeg" alt="Casa en venta 6">
+    </div>
+
+    <h3>Si deseas comprar una casa, inicia sesión. ¿Qué esperas? La casa de tus sueños espera por ti</h3>
+
+    <div class="wrapper">
+        <form action="#" method="post">
+            <h3>Iniciar sesión</h3>
+            <div class="input-field">
+                <input type="text" required>
+                <label>Usuario</label>
+            </div>
+            <div class="input-field">
+                <input type="password" required>
+                <label>Contraseña</label>
+            </div>
+            <div class="forget">
+                <label for="remember">
+                    <input type="checkbox" id="remember">
+                    <p>No recuerdo</p>
+                </label>
+                <a href="#">Recuperar contraseña</a>
+            </div>
+            <button type="submit">Acceder</button>
+            <div class="register">
+                <p>¿No tienes cuenta? <a href="#">Regístrate</a></p>
+            </div>
+        </form>
+    </div>
+
+    <h3>Si deseas más información, pulsa el botón</h3>
+    <a class="whatsapp-link" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">
+        <button type="button" class="button">WhatsApp</button>
+    </a>
+
+</body>
+</html>
+
+<script>
+(function () {
+    "use strict";
+
+    let cart = []; // { id, name, price }
+
+    const cartBtn = document.getElementById('cartBtn');
+    const cartCount = document.getElementById('cartCount');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartClose = document.getElementById('cartClose');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const payOverlay = document.getElementById('payOverlay');
+    const payBox = document.getElementById('payBox');
+
+    function formatPrice(n) {
+        return 'US$ ' + n.toLocaleString('en-US');
+    }
+
+    function openCart() {
+        cartOverlay.classList.add('open');
+        cartPanel.classList.add('open');
+    }
+    function closeCart() {
+        cartOverlay.classList.remove('open');
+        cartPanel.classList.remove('open');
+    }
+
+    cartBtn.addEventListener('click', openCart);
+    cartClose.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    function renderCart() {
+        cartCount.textContent = cart.length;
+
+        if (cart.length === 0) {
+            cartItemsEl.innerHTML = '<p class="cart-empty">Tu carrito está vacío</p>';
+            checkoutBtn.disabled = true;
+        } else {
+            cartItemsEl.innerHTML = cart.map(function (item, index) {
+                return (
+                    '<div class="cart-item">' +
+                        '<div class="cart-item-info">' +
+                            '<h4>' + item.name + '</h4>' +
+                            '<span>' + formatPrice(item.price) + '</span>' +
+                        '</div>' +
+                        '<button data-index="' + index + '" class="remove-item">Quitar</button>' +
+                    '</div>'
+                );
+            }).join('');
+            checkoutBtn.disabled = false;
+        }
+
+        const total = cart.reduce(function (sum, item) { return sum + item.price; }, 0);
+        cartTotalEl.textContent = formatPrice(total);
+
+        // Botones "Quitar"
+        cartItemsEl.querySelectorAll('.remove-item').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const idx = parseInt(btn.getAttribute('data-index'), 10);
+                cart.splice(idx, 1);
+                renderCart();
+            });
+        });
+    }
+
+    // Botones "Agregar"
+    document.querySelectorAll('button.agregar').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-id');
+            const name = btn.getAttribute('data-name');
+            const price = parseFloat(btn.getAttribute('data-price'));
+
+            cart.push({ id: id, name: name, price: price });
+            renderCart();
+
+            btn.textContent = 'Agregado ✓';
+            btn.classList.add('added');
+            setTimeout(function () {
+                btn.textContent = 'Agregar';
+                btn.classList.remove('added');
+            }, 1200);
+
+            openCart();
+        });
+    });
+
+    // ===== Checkout simulado =====
+    function showPaymentForm() {
+        const total = cart.reduce(function (sum, item) { return sum + item.price; }, 0);
+
+        payBox.innerHTML =
+            '<h2>Resumen de tu compra</h2>' +
+            '<div class="pay-summary">' +
+                cart.map(function (item) {
+                    return '<div><span>' + item.name + '</span><span>' + formatPrice(item.price) + '</span></div>';
+                }).join('') +
+            '</div>' +
+            '<div class="pay-total"><span>Total</span><span>' + formatPrice(total) + '</span></div>' +
+            '<form id="payForm">' +
+                '<label for="payName">Nombre completo</label>' +
+                '<input type="text" id="payName" required placeholder="Tu nombre">' +
+                '<label for="payEmail">Correo electrónico</label>' +
+                '<input type="email" id="payEmail" required placeholder="tucorreo@ejemplo.com">' +
+                '<label for="payCard">Número de tarjeta (simulado)</label>' +
+                '<input type="text" id="payCard" required placeholder="0000 0000 0000 0000" maxlength="19">' +
+                '<div class="pay-actions">' +
+                    '<button type="button" id="payCancel" class="pay-cancel">Cancelar</button>' +
+                    '<button type="submit" class="pay-confirm">Confirmar compra</button>' +
+                '</div>' +
+            '</form>';
+
+        payOverlay.classList.add('open');
+
+        document.getElementById('payCancel').addEventListener('click', function () {
+            payOverlay.classList.remove('open');
+        });
+
+        document.getElementById('payForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            showSuccess(total);
+        });
+    }
+
+    function showSuccess(total) {
+        payBox.innerHTML =
+            '<div class="pay-success">' +
+                '<div class="check">✓</div>' +
+                '<h2>¡Compra confirmada!</h2>' +
+                '<p>Gracias por tu compra de ' + formatPrice(total) + '. Este es un pago simulado, no se ha realizado ningún cargo real. Nos pondremos en contacto contigo por correo o WhatsApp para los próximos pasos.</p>' +
+                '<button id="payDone">Listo</button>' +
+            '</div>';
+
+        document.getElementById('payDone').addEventListener('click', function () {
+            payOverlay.classList.remove('open');
+            cart = [];
+            renderCart();
+            closeCart();
+        });
+    }
+
+    checkoutBtn.addEventListener('click', function () {
+        if (cart.length === 0) return;
+        closeCart();
+        showPaymentForm();
+    });
+
+    payOverlay.addEventListener('click', function (e) {
+        if (e.target === payOverlay) {
+            payOverlay.classList.remove('open');
+        }
+    });
+
+    // ===== Login (placeholder, no conectado a backend) =====
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        alert('Inicio de sesión simulado. Conecta este formulario a tu backend cuando esté listo.');
+    });
+
+    renderCart();
+})();
+</script>
+
+</body>
+</html>
